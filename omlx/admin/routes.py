@@ -110,6 +110,7 @@ from ..oqh import remote_search
 from ..oqh.format import is_oqh_checkpoint
 from ..patches.deepseek_v4.chat_template_v4 import REASONING_EFFORT_PROMPTS
 from ..patches.deepseek_v41.encoding import REASONING_EFFORT_MAPPINGS
+from ..patches.dropsw_prefill import dropsw_prefill_supported
 from ..patches.inkling2 import INKLING2_MODEL_TYPES
 from ..patches.k2_horizon import REASONING_EFFORTS
 from ..patches.moe_offload_compat import moe_offload_compatibility
@@ -531,6 +532,8 @@ class ModelSettingsRequest(BaseModel):
     # A8 prefill (Qwen3.5/3.6/3.8, Qwen3.8 Flash-Next, DeepSeek V4.1, MiniMax M3)
     a8_prefill_enabled: bool | None = None
     a8_prefill_min_tokens: int | None = None
+    # DropSW prefill (pre-NAX Apple Silicon M1-M4)
+    dropsw_prefill_enabled: bool | None = None
     # MoE expert offload (stream non-resident experts from the checkpoint)
     moe_expert_offload_enabled: bool | None = None
     moe_expert_offload_resident_fraction: float | None = None
@@ -2589,6 +2592,7 @@ def _model_options(model_info: dict, settings) -> dict:
             and _oq_a8_model_supported(model_type)
             and _oq_a8_kernels_available()
         ),
+        "dropsw_prefill_supported": not oqh and dropsw_prefill_supported(),
         "gpu_power_limit_supported": gpu_power.gpu_power_cap_supported(),
     }
 
@@ -3581,6 +3585,8 @@ async def update_model_settings(
     # runtime signature re-creates a loaded model when this changes.
     if "a8_prefill_enabled" in sent:
         current_settings.a8_prefill_enabled = request.a8_prefill_enabled
+    if "dropsw_prefill_enabled" in sent:
+        current_settings.dropsw_prefill_enabled = bool(request.dropsw_prefill_enabled)
     if "a8_prefill_min_tokens" in sent:
         value = request.a8_prefill_min_tokens
         if value is None or value < 1:

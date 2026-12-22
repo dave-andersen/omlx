@@ -86,6 +86,7 @@ from .model_settings import (
     a8_prefill_on,
     ced_prefill_on,
     dflash_draft_quant_on,
+    dropsw_prefill_on,
     ane_prefill_backend,
     ane_prefill_fraction,
     is_qwen4_exp_model_type,
@@ -94,6 +95,7 @@ from .model_settings import (
     validate_ane_prefill,
 )
 from .oqh.format import is_oqh_checkpoint
+from .patches.dropsw_prefill import dropsw_prefill_supported
 from .patches.ernie5_5.loading import draft_head_bytes as ernie5_5_draft_head_bytes
 from .patches.inkling2 import INKLING2_MODEL_TYPES
 from .patches.inkling2.dspark import (
@@ -1429,6 +1431,11 @@ class EnginePool:
         add("a8_prefill_enabled", oq_a8_active)
         if oq_a8_active:
             add("a8_prefill_min_tokens", data.get("a8_prefill_min_tokens", 128))
+
+        add(
+            "dropsw_prefill_enabled",
+            dropsw_prefill_on(data) and dropsw_prefill_supported(),
+        )
 
         ane_active = bool(data.get("qwen35_ane_prefill_enabled", False))
         model_type = entry.config_model_type if entry else None

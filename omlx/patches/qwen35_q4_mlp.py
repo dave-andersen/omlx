@@ -155,6 +155,8 @@ def _is_supported_affine_linear_shape(
 ) -> bool:
     if not isinstance(linear, nn.QuantizedLinear):
         return False
+    if getattr(linear, "_omlx_dropsw", False):
+        return False
     if dtype not in (mx.float16, mx.bfloat16):
         return False
     if ndim < 2 or seq_len <= 1:

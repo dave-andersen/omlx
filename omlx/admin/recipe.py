@@ -140,6 +140,9 @@ FEATURE_GROUPS: tuple[FeatureGroup, ...] = (
     ),
     FeatureGroup("a8_prefill", "a8_prefill_enabled", prefixes=("a8_prefill_",)),
     FeatureGroup(
+        "dropsw_prefill", "dropsw_prefill_enabled", prefixes=("dropsw_prefill_",)
+    ),
+    FeatureGroup(
         "moe_expert_offload",
         "moe_expert_offload_enabled",
         prefixes=("moe_expert_offload_",),

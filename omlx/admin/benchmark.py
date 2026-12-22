@@ -389,6 +389,7 @@ _UPLOADED_SETTING_FIELDS = (
     "turboquant_skip_last",
     "a8_prefill_enabled",
     "a8_prefill_min_tokens",
+    "dropsw_prefill_enabled",
     "activation_fp16_enabled",
     "gpu_power_limit_w",
     "deepseek_v41_ced_prefill_enabled",

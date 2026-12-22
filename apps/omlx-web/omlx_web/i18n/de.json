@@ -1502,6 +1502,8 @@
   "modal.model_settings.qwen_oq_a8_hint": "Führt den Prefill mit INT8-Aktivierungen auf unterstützten Qwen-, DeepSeek-V4.1-, MiniMax-M3- und Muse-Glimmer-Modellen aus. Erfordert M5 oder neuer und die nativen Kernel. Die Ausgabequalität kann sich ändern. Nicht mit ANE-Prefill kombinierbar. Wirkt nach dem Neuladen des Modells.",
   "modal.model_settings.qwen_oq_a8_helper_only": "This Mac has no INT8 tensor units, so only the layers on the Prefill Accelerator Mac use INT8 activations.",
   "modal.model_settings.qwen_oq_a8_min_tokens": "Minimale Anzahl an Prompt-Token",
+  "modal.model_settings.dropsw_prefill": "DropSW Prefill",
+  "modal.model_settings.dropsw_prefill_hint": "Accelerates long-prompt prefill on M1-M4 Macs with Strassen-Winograd matrix multiplication and CPU/GPU leaf splitting (requires the dropsw package). Cannot be combined with A8 or ANE prefill. Applies after the model reloads.",
   "modal.model_settings.moe_expert_offload": "MoE-Expertenauslagerung",
   "modal.model_settings.moe_expert_offload_hint": "Mixture-of-Experts-Gewichte bei Bedarf aus dem Checkpoint streamen und nur einen Teil im Arbeitsspeicher halten. Ermöglicht MoE-Modelle, die größer als der Arbeitsspeicher sind, verlangsamt jedoch die Decodierung. Erfordert Neuladen.",
   "modal.model_settings.moe_expert_offload_speculative_hint": "Nicht mit Lightning MTP, VLM MTP oder DFlash kombinierbar.",

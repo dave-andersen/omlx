@@ -54,6 +54,7 @@
         'moe_expert_offload_resident_fraction',
         'a8_prefill_enabled',
         'a8_prefill_min_tokens',
+        'dropsw_prefill_enabled',
         'specprefill_enabled',
         'specprefill_draft_model',
         'specprefill_keep_pct',
@@ -346,6 +347,7 @@
                 moe_expert_offload_resident_fraction: 0.25,
                 a8_prefill_enabled: false,
                 a8_prefill_min_tokens: 128,
+                dropsw_prefill_enabled: false,
                 external_engine: '',
                 external_engines: [],
                 model_format: null,
@@ -2380,6 +2382,7 @@
                     moe_offload_allows_mtp: model?.moe_offload_allows_mtp === true,
                     a8_prefill_enabled: s.a8_prefill_enabled || false,
                     a8_prefill_min_tokens: s.a8_prefill_min_tokens ?? 128,
+                    dropsw_prefill_enabled: s.dropsw_prefill_enabled || false,
                     qwen35_ane_prefill_enabled: s.qwen35_ane_prefill_enabled || false,
                     qwen35_ane_prefill_sequence_length: s.qwen35_ane_prefill_sequence_length || 2048,
                     qwen35_ane_prefill_tail_padding_min_tokens: s.qwen35_ane_prefill_tail_padding_min_tokens ?? 0,
@@ -3503,6 +3506,11 @@
                         || !!this.modelSettings?.prefill_helper_node_id);
             },
 
+            showsDropSWPrefill(model) {
+                return model?.dropsw_prefill_supported === true
+                    || model?.settings?.dropsw_prefill_enabled === true;
+            },
+
             validateGpuPowerLimit() {
                 if (!this.modelSettings.enableGpuPowerLimit) return null;
                 const watts = Number(this.modelSettings.gpu_power_limit_w);
@@ -3792,6 +3800,9 @@
                 if (this.showsA8Prefill(this.selectedModel)) {
                     payload.a8_prefill_enabled = !!ms.a8_prefill_enabled;
                     payload.a8_prefill_min_tokens = Number(ms.a8_prefill_min_tokens) || 128;
+                }
+                if (this.showsDropSWPrefill(this.selectedModel)) {
+                    payload.dropsw_prefill_enabled = !!ms.dropsw_prefill_enabled;
                 }
                 if (this.selectedModel?.skip_vision_encoder_supported) {
                     payload.skip_vision_encoder = !!ms.skip_vision_encoder;

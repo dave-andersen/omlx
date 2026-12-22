@@ -59,6 +59,7 @@ from ..model_settings import (
     ane_prefill_backend,
     ane_prefill_fraction,
     ced_prefill_on,
+    dropsw_prefill_on,
     is_qwen4_exp_model_type,
     specprefill_draft,
 )
@@ -68,6 +69,7 @@ from ..patches import qwen35_packed_linear
 from ..patches.ernie5_5 import loading as ernie5_5_loading
 from ..patches.ernie5_5.processing import TokenizedPrompt
 from ..patches.mlx_vlm_qwen4_exp_compat.chat import install_segment_chat
+from ..patches.dropsw_prefill import apply_dropsw_prefill_patch
 from ..patches.gemma3_prefill_linear import apply_gemma3_prefill_linear_patch
 from ..patches.gemma4_audio import apply_gemma4_audio_patch
 from ..patches.inkling2 import INKLING2_MODEL_TYPES
@@ -2776,7 +2778,9 @@ class VLMBatchedEngine(BaseEngine):
         # and batched decode is fixed, so no separate mlx-lm decode model needed.
         self._adapter = VLMModelAdapter(self._vlm_model)
 
-        if self.model_type == "gemma3":
+        if dropsw_prefill_on(self._model_settings):
+            apply_dropsw_prefill_patch(self._vlm_model)
+        elif self.model_type == "gemma3":
             patched = apply_gemma3_prefill_linear_patch(self._vlm_model)
             if patched:
                 logger.info("Gemma 3 dense prefill enabled for %d projections", patched)

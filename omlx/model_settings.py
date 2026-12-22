@@ -297,6 +297,11 @@ def a8_prefill_on(settings: Any) -> bool:
     return bool(_setting(settings, "a8_prefill_enabled"))
 
 
+def dropsw_prefill_on(settings: Any) -> bool:
+    """Return True when DropSW prefill acceleration is enabled for a model."""
+    return bool(_setting(settings, "dropsw_prefill_enabled"))
+
+
 _A8_EXACT_MODEL_TYPES = (
     "qwen4_exp",
     "qwen4_moe",
@@ -637,6 +642,10 @@ class ModelSettings:
     a8_prefill_enabled: Optional[bool] = None
     a8_prefill_min_tokens: int = 128
 
+    # DropSW Strassen-Winograd prefill acceleration on pre-NAX Apple Silicon
+    # (M1-M4). Off by default; mutually exclusive with A8 and ANE prefill.
+    dropsw_prefill_enabled: bool = False
+
     # MoE expert offload (stream non-resident experts from the checkpoint)
     moe_expert_offload_enabled: bool = False
     moe_expert_offload_resident_fraction: float = 0.25  # 0 < fraction <= 1
@@ -746,6 +755,13 @@ class ModelSettings:
             raise ValueError(
                 "a8_prefill_enabled and qwen35_ane_prefill_enabled cannot "
                 "both be True; choose one Qwen3.5 prefill accelerator per model"
+            )
+        if self.dropsw_prefill_enabled and (
+            self.a8_prefill_enabled or self.qwen35_ane_prefill_enabled
+        ):
+            raise ValueError(
+                "dropsw_prefill_enabled cannot be combined with "
+                "a8_prefill_enabled or qwen35_ane_prefill_enabled"
             )
         # Legacy TurboQuant bit values stay loadable; see normalize_turboquant_kv_bits.
         if self.turboquant_kv_scheme != "turboquant":

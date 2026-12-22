@@ -22,10 +22,12 @@ from ..model_settings import (
     a8_prefill_on,
     ane_prefill_backend,
     ane_prefill_fraction,
+    dropsw_prefill_on,
     specprefill_draft,
     validate_ane_prefill,
 )
 from ..oqh.format import is_oqh_checkpoint
+from ..patches.dropsw_prefill import apply_dropsw_prefill_patch
 from ..patches.mlx_lm_mtp import drafter_target
 from ..reasoning_effort import apply_chat_template_with_reasoning_effort_fallback
 from ..specprefill.draft import attach_specprefill_draft
@@ -573,6 +575,9 @@ class BatchedEngine(BaseEngine):
                 apply_qwen35_q4_lm_prefill_linear_patch()
             except Exception:
                 logger.debug("Qwen q4 MLP prefill patch not applied", exc_info=True)
+
+        if dropsw_prefill_on(self._model_settings):
+            apply_dropsw_prefill_patch(self._model)
 
         # oQ mixed-bit QxA8 prefill kernels. Gated on the per-model setting
         # because it quantizes activations to INT8, which changes numerics;
