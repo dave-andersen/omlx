@@ -1503,7 +1503,7 @@
   "modal.model_settings.qwen_oq_a8_helper_only": "This Mac has no INT8 tensor units, so only the layers on the Prefill Accelerator Mac use INT8 activations.",
   "modal.model_settings.qwen_oq_a8_min_tokens": "Minimální tokeny promptu",
   "modal.model_settings.dropsw_prefill": "DropSW Prefill",
-  "modal.model_settings.dropsw_prefill_hint": "Accelerates long-prompt prefill on M1-M4 Macs with Strassen-Winograd matrix multiplication and CPU/GPU leaf splitting (requires the dropsw package). Cannot be combined with A8 or ANE prefill. Applies after the model reloads.",
+  "modal.model_settings.dropsw_prefill_hint": "Zrychluje prefill dlouhých promptů na Macích s čipy M1-M4 pomocí násobení matic Strassen-Winograd a rozdělení výpočtu mezi CPU/GPU (vyžaduje balíček dropsw). Nelze kombinovat s prefillem A8 ani ANE. Projeví se po opětovném načtení modelu.",
   "modal.model_settings.moe_expert_offload": "Offload expertů MoE",
   "modal.model_settings.moe_expert_offload_hint": "Proudově načítat váhy Mixture-of-Experts z checkpointu podle potřeby a udržovat jen část rezidentní. Spustí i modely MoE větší než paměť za cenu rychlosti dekódování. Vyžaduje opětovné načtení.",
   "modal.model_settings.moe_expert_offload_speculative_hint": "Nelze kombinovat s Lightning MTP, VLM MTP ani DFlash.",

@@ -1503,7 +1503,7 @@
   "modal.model_settings.qwen_oq_a8_helper_only": "This Mac has no INT8 tensor units, so only the layers on the Prefill Accelerator Mac use INT8 activations.",
   "modal.model_settings.qwen_oq_a8_min_tokens": "Minimum prompt tokens",
   "modal.model_settings.dropsw_prefill": "DropSW Prefill",
-  "modal.model_settings.dropsw_prefill_hint": "Accelerates long-prompt prefill on M1-M4 Macs with Strassen-Winograd matrix multiplication and CPU/GPU leaf splitting (requires the dropsw package). Cannot be combined with A8 or ANE prefill. Applies after the model reloads.",
+  "modal.model_settings.dropsw_prefill_hint": "M1-M4 Mac에서 Strassen-Winograd 행렬 곱셈과 CPU/GPU 분할로 긴 프롬프트의 prefill을 가속합니다(dropsw 패키지 필요). A8 또는 ANE prefill과 함께 쓸 수 없습니다. 모델을 다시 로드한 뒤 적용됩니다.",
   "modal.model_settings.moe_expert_offload": "MoE Expert Offload",
   "modal.model_settings.moe_expert_offload_hint": "Stream Mixture-of-Experts weights from the checkpoint on demand, keeping only a fraction resident. Fits MoE models larger than memory; costs decode speed. Requires reload.",
   "modal.model_settings.moe_expert_offload_speculative_hint": "Lightning MTP, VLM MTP, DFlash와 동시에 사용할 수 없습니다.",
